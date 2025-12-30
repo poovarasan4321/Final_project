@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Canvas</title>
+    <link href="https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+    <link href="{% static "home.css" %}" rel="stylesheet">
+    <link rel="shortcut icon" href="data:image/png;base64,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" type="image/x-icon">
+    <style>
+      #button{
+        transition: all 0.5s ease-in;
+        text-decoration: none;
+        color: black;
+        font-weight:bolder;
+      }
+      #button:hover{
+       background: yellow;
+      }
+       /* .container,#about{
+        background-image: url(https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2FudmFzJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-blend-mode: overlay;
+      } */
+      #reg{
+        background: rgb(240, 240, 9);
+        color: black;
+        font-size: 15px;
+        border: none;
+        &:hover{
+          background-color: rgb(185, 159, 6);
+        }
+      }
+    </style>
+  </head>
+<body>
+    <div class="container">
+      <header class="blog-header py-3">
+        <div class="row flex-nowrap justify-content-between align-items-center">
+          <div class="col-8 pt-1">
+            <a class="blog-header-logo text-dark" href="/">📝Content Canvas</a>
+          </div>
+          <div class="col-4 d-flex justify-content-end align-items-center">
+            {% if user.is_authenticated %}
+            <p style='margin-right:15px; margin-bottom:5px;'>Logged-in as {{user.username}}</p>
+            <a class='btn btn-sm btn warning' href="{% url "logout" %}">Logout</a>
+            {% else %}
+            <a class="btn btn-sm btn-warning" href="{% url "login" %}">Login</a> &nbsp;
+            <a id='reg' class="btn btn-sm btn-outline-secondary" href="{% url "register" %}">Register</a>
+            {% endif %}
+          </div>
+        </div>
+      </header>
+
+
+{% comment %} line 43----> when using (url tag) helps to easy acess the same url like category no repeated again {% endcomment %}
+      <div class="nav-scroller py-1 mb-2">
+        <nav class="nav d-flex justify-content-between">
+          {% for i in key  %}
+          <a id="button" class="p-2 text-muted" href="{% url "category" i %}">📜 {{i}}</a>
+       {% endfor %}
+        </nav>
+      </div>
+
+      {% comment %} if we dont want to show another page same content use this block f_name funcion {% endcomment %}
+{% block content %}
+{% for article in articles %}
+{% comment %} which one you can display  {% endcomment %}
+{% if forloop.first %}
+<div class="jumbotron p-3 p-md-5 text-white rounded bg-dark" style="background-image: url({{article.image.url}});background-blend-mode: overlay;background-size:cover;">
+    <div class="col-md-8 px-0">
+      <h1 class="display-4 font-italic"><a href="{% url "single_article" article.slug %}" '> {{article.title}}</a></h1>
+      {% comment %}  | truncatechars used for -----
+      <p class="lead my-3">{{article.short_description | truncatechars:100}}</p> {% endcomment %}
+      <p class="lead my-3">{{article.short_description | truncatechars:100}}</p>
+      <p class="lead mb-0"><a href="{% url "single_article" article.slug %}"" class="text-white font-weight-bold">Continue reading...</a></p>
+    </div>
+  </div>
+{% endif %}
+{% endfor %}
+
+<h1 style="color:blue;">⏳Trending Articles</h1>
+  <div class="row mb-2">
+    {% for i in articles  %}
+    {% if not forloop.first %}
+    <div class="col-md-6">
+      <div class="card border-0" >
+        <div class="card-body">
+          <h3><a href="{% url "single_article" i.slug %}">{{i.title}}</a></h3>
+          <small class="mb-1 text-muted">{{i.updated_at}} | {{i.author}}</small>
+          <p class="card-text">{{i.short_description | truncatechars:100}}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+
+  {% comment %} published and not ⏳Trending {% endcomment %}
+   <h1 style="color:brown; margin-bottom: 20px;"> 💹Rcent articles</h1>
+  
+  <main  role="main" class="container p-0">
+    <div class="row">
+      {% for i in draft %}
+      <div class="col-md-8 blog-main">
+      
+        <div class="blog-post">
+          <h3 class=""><a href="{% url "single_article" i.slug %}">{{i.title}}</a></h3>
+          <p class="blog-post-meta"> {{i.updated_at}} by <a href="#">{{i.author}}</a></p>
+
+          <p>{{i.short_description | truncatewords:50}}</p>
+                  
+        </div>
+        <!-- /.blog-post -->
+        
+      </div>
+       {% endfor %}
+      <!-- /.blog-main -->
+
+      <aside  class="col-md-4 blog-sidebar">
+        <div  class="p-3 mb-3 bg-light rounded">
+          <h4 class="font-italic">About</h4>
+          <p class="mb-0">Etiam porta <em>sem malesuada magna</em> mollis euismod. Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur.</p>
+        </div>
+
+        <div id='about'class="p-3">
+          <h4 class="font-italic">Follow Us</h4>
+          <ol class="list-unstyled">
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ol>
+        </div>
+      </aside><!-- /.blog-sidebar -->
+
+    </div><!-- /.row -->
+
+  </main><!-- /.container -->
+ 
+
+</div>
+{% endblock content %}  
+<footer class="blog-footer">
+  <p>Content Canvas  <a href="#">Designed By Poovarasan</a></p>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

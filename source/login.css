@@ -1,0 +1,40 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.outer{
+    height: 100vh;
+    background: linear-gradient(white,blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+form{
+    height: 210px;
+    width: 300px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 20px black;
+}
+h1{
+    text-align: center;
+}
+button{
+    background: blue;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 10px;
+    &:hover{
+        background-color: rgb(8, 8, 211);
+    }
+}
+
+input{
+width: 100%;
+}

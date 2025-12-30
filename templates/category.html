@@ -1,0 +1,39 @@
+{% extends "home.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category</title>
+    <style>
+        
+    </style>
+    {% comment %} it is used for inheritance the parent class to child class same templates {% endcomment %}
+</head>
+<body>
+    {% block content %}
+    <h2 style="margin-bottom:40px;text-transform:capitalize;">category -> <span style='color: rgb(202, 80, 9)'>{{name}}</span></h2>
+
+
+    {% if data %}
+    {% for i in data  %}
+
+
+        <div class="col-md-8 blog-main">
+        <div class="blog-post">
+          <h3><a href="{% url "single_article" i.slug %}">{{i.title}}</a></h3>
+          <p class="blog-post-meta"> {{i.updated_at}} by <a href="#">{{i.author}}</a></p>
+          <p>{{i.short_description | truncatewords:50}}</p>
+        </div>
+      </div>
+
+    {% endfor %}
+    {% else %}
+    <h1> 🗑 No Articles...........</h1>
+    {% endif %}
+
+
+
+    {% endblock content %}
+</body>
+</html>
